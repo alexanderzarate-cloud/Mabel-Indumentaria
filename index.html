@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mabel Indumentaria - Moda y Estilo Argentino</title>
+    <meta name="description" content="Mabel Indumentaria - Las mejores prendas de moda argentina. Compra online con MercadoLibre y Tarjeta Naranja.">
+    <meta name="keywords" content="moda argentina, ropa, indumentaria, mercadolibre, tarjeta naranja">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Mabel Indumentaria - Moda Argentina">
+    <meta property="og:description" content="Descubre la mejor moda argentina en Mabel Indumentaria">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mabelindumentaria.com.ar">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="config.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>">
+    
+    <!-- PWA Theme Colors -->
+    <meta name="theme-color" content="#e91e63">
+    <meta name="msapplication-TileColor" content="#e91e63">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mabel Indumentaria">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>👗 Mabel Indumentaria</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#products" class="nav-link">Productos</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link admin-btn" onclick="toggleAdmin()">👤 Admin</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Mabel Indumentaria</h1>
+            <p>Descubre la moda argentina más elegante y moderna</p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="scrollToSection('products')">Ver Catálogo</button>
+                <button class="cta-btn secondary" onclick="scrollToSection('contact')">Contactanos</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-placeholder">
+                <i class="fas fa-tshirt"></i>
+                <p>Imagen Principal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Nuestros Productos</h2>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="remeras">Remeras</button>
+                <button class="filter-btn" data-filter="pantalones">Pantalones</button>
+                <button class="filter-btn" data-filter="vestidos">Vestidos</button>
+                <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="payment-methods">
+        <div class="container">
+            <h2>Métodos de Pago</h2>
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <img src="https://http2.mlstatic.com/storage/logos-api-admin/a5f047d0-9be0-11ec-aad4-c3381f368aaf-m.svg" alt="MercadoLibre" class="payment-logo">
+                    <h3>MercadoLibre</h3>
+                    <p>Paga con MercadoPago de forma segura</p>
+                </div>
+                <div class="payment-card">
+                    <img src="https://www.tarjetanaranja.com.ar/img/logos/logo-naranja.svg" alt="Tarjeta Naranja" class="payment-logo">
+                    <h3>Tarjeta Naranja</h3>
+                    <p>Hasta 12 cuotas sin interés</p>
+                </div>
+                <div class="payment-card">
+                    <i class="fas fa-credit-card payment-icon"></i>
+                    <h3>Tarjetas de Crédito</h3>
+                    <p>Visa, MasterCard, American Express</p>
+                </div>
+                <div class="payment-card">
+                    <i class="fas fa-money-bill-wave payment-icon"></i>
+                    <h3>Efectivo</h3>
+                    <p>Pago contra entrega</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews -->
+    <section class="reviews">
+        <div class="container">
+            <h2>⭐ Valoraciones de Clientes</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Excelente calidad y atención. Muy recomendable!"</p>
+                    <strong>- María González</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"La ropa es hermosa y el envío fue súper rápido."</p>
+                    <strong>- Ana Rodríguez</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Mejor tienda de ropa online. 100% confiable."</p>
+                    <strong>- Carolina López</strong>
+                </div>
+            </div>
+            <div class="google-rating">
+                <h3>Calificación Google: 4.9/5</h3>
+                <p>Basado en más de 150 reseñas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Mabel Indumentaria</h2>
+                    <p>Somos una empresa argentina dedicada a la moda y el estilo. Con más de 10 años de experiencia, ofrecemos las mejores prendas con la calidad que nos caracteriza.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <h4>Envío Gratuito</h4>
+                            <p>En compras superiores a $15.000</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <h4>30 Días de Cambio</h4>
+                            <p>Cambia tu producto sin costo</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-medal"></i>
+                            <h4>Calidad Garantizada</h4>
+                            <p>Productos de primera calidad</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <i class="fas fa-store"></i>
+                        <p>Imagen Tienda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contactanos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p data-contact="address">Buenos Aires, Argentina</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p data-contact="phone">+54 11 1234-5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p data-contact="email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9df4f3fbf2ddf0fcfff8f1f4f3f9e8f0f8f3e9fceff4fcb3fef2f0b3fcef">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+54 9 11 1234-5678</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="sendMessage(event)">
+                    <input type="text" placeholder="Tu Nombre" required>
+                    <input type="email" placeholder="Tu Email" required>
+                    <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel">
+        <div class="admin-header">
+            <h2>Panel de Administración</h2>
+            <button class="close-admin" onclick="toggleAdmin()">&times;</button>
+        </div>
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="showTab('products-admin')">Productos</button>
+            <button class="tab-btn" onclick="showTab('content-admin')">Contenido</button>
+            <button class="tab-btn" onclick="showTab('settings-admin')">Configuración</button>
+        </div>
+        
+        <!-- Products Admin -->
+        <div id="products-admin" class="tab-content active">
+            <h3>Gestión de Productos</h3>
+            <form class="product-form" onsubmit="addProduct(event)">
+                <input type="text" id="product-name" placeholder="Nombre del producto" required>
+                <input type="number" id="product-price" placeholder="Precio" required>
+                <select id="product-category" required>
+                    <option value="">Seleccionar categoría</option>
+                    <option value="remeras">Remeras</option>
+                    <option value="pantalones">Pantalones</option>
+                    <option value="vestidos">Vestidos</option>
+                    <option value="accesorios">Accesorios</option>
+                </select>
+                <textarea id="product-description" placeholder="Descripción" required></textarea>
+                <div class="image-upload">
+                    <input type="file" id="product-image" accept="image/*">
+                    <label for="product-image" class="upload-btn">
+                        <i class="fas fa-upload"></i> Subir Imagen
+                    </label>
+                </div>
+                <button type="submit" class="admin-btn">Agregar Producto</button>
+            </form>
+            <div class="admin-products-list" id="admin-products-list">
+                <!-- Admin products list will appear here -->
+            </div>
+        </div>
+        
+        <!-- Content Admin -->
+        <div id="content-admin" class="tab-content">
+            <h3>Gestión de Contenido</h3>
+            <div class="content-section">
+                <h4>Texto Principal</h4>
+                <textarea id="hero-title" placeholder="Título principal">Mabel Indumentaria</textarea>
+                <textarea id="hero-subtitle" placeholder="Subtítulo">Descubre la moda argentina más elegante y moderna</textarea>
+            </div>
+            <div class="content-section">
+                <h4>Información de Contacto</h4>
+                <input type="text" id="contact-phone" placeholder="Teléfono" value="+54 11 1234-5678">
+                <input type="email" id="contact-email" placeholder="Email" value="info@mabelindumentaria.com.ar">
+                <input type="text" id="contact-address" placeholder="Dirección" value="Buenos Aires, Argentina">
+            </div>
+            <button onclick="updateContent()" class="admin-btn">Guardar Cambios</button>
+        </div>
+        
+        <!-- Settings Admin -->
+        <div id="settings-admin" class="tab-content">
+            <h3>Configuración</h3>
+            <div class="settings-section">
+                <h4>SEO</h4>
+                <input type="text" id="site-title" placeholder="Título del sitio" value="Mabel Indumentaria - Moda Argentina">
+                <textarea id="site-description" placeholder="Descripción del sitio">Mabel Indumentaria - Las mejores prendas de moda argentina. Compra online con MercadoLibre y Tarjeta Naranja.</textarea>
+            </div>
+            <div class="settings-section">
+                <h4>Redes Sociales</h4>
+                <input type="url" id="facebook-url" placeholder="URL de Facebook">
+                <input type="url" id="instagram-url" placeholder="URL de Instagram">
+                <input type="url" id="twitter-url" placeholder="URL de Twitter">
+            </div>
+            <button onclick="updateSettings()" class="admin-btn">Guardar Configuración</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>👗 Mabel Indumentaria</h3>
+                    <p>La mejor moda argentina a tu alcance</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#products">Productos</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Cambios y Devoluciones</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> <span data-contact="phone">+54 11 1234-5678</span></p>
+                    <p><i class="fas fa-envelope"></i> <span data-contact="email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e0898e868fa08d8182858c898e84958d858e9481928981ce838f8dce8192">[email&#160;protected]</a></span></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-contact="address">Buenos Aires, Argentina</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mabel Indumentaria. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
